@@ -176,7 +176,7 @@ if __name__ == "__main__":
     token = (os.getenv("BOT_TOKEN") or getpass.getpass("Paste BotFather token (hidden): ")).strip()
     if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
         raise SystemExit("Check your token.")
-    db = sqlite3.connect(Path(__file__).with_name("blocks.sqlite3"))
+    db = sqlite3.connect("/data/blocks.sqlite3")
     db.execute("CREATE TABLE IF NOT EXISTS blocks(a INTEGER,b INTEGER,PRIMARY KEY(a,b))")
     try:
         print("Running at https://t.me/" + api("getMe")["username"])
